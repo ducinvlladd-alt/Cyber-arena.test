@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<title>Cyber Arena | Gaming Club</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Audiowide&display=swap" rel="stylesheet">
+<style>
+* {box-sizing:border-box; margin:0; padding:0; font-family:'Orbitron', sans-serif;}
+body {background:#050510; color:#fff; overflow-x:hidden;}
+header {text-align:center; padding:50px 20px; background: linear-gradient(90deg, #00eaff, #7a00ff);}
+header h1 {font-family:'Audiowide', sans-serif; font-size:48px; text-shadow:0 0 20px #00eaff;}
+header p {opacity:0.8; margin-top:10px; text-shadow:0 0 10px #7a00ff;}
+.lang-select {position:fixed; top:15px; right:15px; background:#000; border:1px solid #00eaff; border-radius:8px; padding:5px 10px; cursor:pointer; color:#00eaff;}
+.lang-select:hover {opacity:0.8;}
+section {max-width:1100px; margin:auto; padding:40px 20px;}
+h2 {text-align:center; color:#00eaff; margin-bottom:40px; font-size:36px; text-shadow:0 0 10px #00eaff;}
+.cards {display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:25px;}
+.card {border:1px solid #00eaff; border-radius:15px; padding:25px; text-align:center; background: rgba(0,0,0,0.4); box-shadow:0 0 20px #00eaff inset; cursor:pointer; transition:all 0.3s ease; position:relative;}
+.card:hover {box-shadow:0 0 40px #ff00ff inset,0 0 20px #00eaff; transform: translateY(-5px);}
+.card-content {margin-top:15px; display:none; text-align:left; color:#00eaff;}
+.card-content ul {margin-left:20px;}
+.booking {border:1px solid #ff00ff; border-radius:15px; padding:30px; background: rgba(0,0,0,0.6); box-shadow:0 0 20px #ff00ff;}
+label {display:block; margin-top:15px; font-weight:bold; color:#00eaff;}
+input, select {width:100%; padding:10px; margin-top:5px; background:#000; color:#00eaff; border:1px solid #00eaff; border-radius:8px; transition:0.3s;}
+input:focus, select:focus {border-color:#ff00ff; box-shadow:0 0 10px #ff00ff;}
+.price {margin-top:25px; text-align:center; font-size:20px; text-shadow:0 0 5px #00eaff;}
+button {margin-top:20px; width:100%; padding:15px; background: linear-gradient(90deg, #00eaff, #ff00ff); border:none; border-radius:10px; font-size:18px; cursor:pointer; text-shadow:0 0 5px #fff; transition:0.3s;}
+button:hover {opacity:0.9; transform:scale(1.02);}
+footer {text-align:center; padding:30px; opacity:0.8; text-shadow:0 0 5px #00eaff;}
+body::before {content:""; position:fixed; top:0; left:0; width:100%; height:100%; background: url('https://i.imgur.com/0mDltZx.png') repeat; opacity:0.05; z-index:-1;}
+
+/* Модальное окно */
+.modal-bg {position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.85); display:none; justify-content:center; align-items:center; z-index:999;}
+.modal {background:#050510; padding:30px; border:2px solid #00eaff; border-radius:15px; text-align:center; max-width:400px; width:90%; box-shadow:0 0 30px #ff00ff;}
+.modal h3 {color:#00eaff; text-shadow:0 0 10px #00eaff; margin-bottom:15px;}
+.modal p {margin:10px 0; color:#fff;}
+.close-modal {margin-top:20px; padding:10px 20px; border:none; border-radius:8px; cursor:pointer; background:linear-gradient(90deg,#00eaff,#ff00ff); color:#fff; font-weight:bold;}
+.close-modal:hover {opacity:0.9; transform:scale(1.05);}
+</style>
+</head>
+<body>
+
+<div class="lang-select">
+<select id="language">
+  <option value="ro">🇷🇴 Română</option>
+  <option value="ru">🇷🇺 Русский</option>
+</select>
+</div>
+
+<header>
+<h1 id="title">CYBER ARENA</h1>
+<p id="subtitle">Gaming Club • Chișinău</p>
+</header>
+
+<section>
+<h2 id="infoTitle">Informații</h2>
+<div class="cards">
+  <div class="card" onclick="toggleCard(this, 'pc')">💻 Computere
+    <div class="card-content" id="pcContent">
+      <ul>
+        <li>25 PC-uri de gaming</li>
+        <li>1 oră – 25 lei</li>
+        <li>3+1 ore – 75 lei</li>
+        <li>6+2 ore – 140 lei</li>
+        <li>Noapte (23:00-07:00) – 110 lei</li>
+      </ul>
+    </div>
+  </div>
+  <div class="card" onclick="toggleCard(this, 'ps5')">🎮 PlayStation 5
+    <div class="card-content" id="ps5Content">
+      <ul>
+        <li>1 oră – 50 lei</li>
+        <li>3+1 ore – 150 lei</li>
+      </ul>
+    </div>
+  </div>
+  <div class="card" onclick="toggleCard(this, 'vip')">👑 VIP PS5
+    <div class="card-content" id="vipContent">
+      <ul>
+        <li>1 oră – 60 lei</li>
+        <li>3+1 ore – 180 lei</li>
+      </ul>
+    </div>
+  </div>
+  <div class="card" onclick="window.open('https://www.google.com/maps/search/?api=1&query=Alba+Iulia+1,+Chisinau')">📍 Adresă</div>
+  <div class="card" onclick="window.location.href='tel:+37378605005'">📞 Telefon</div>
+</div>
+</section>
+
+<section>
+<h2 id="bookingTitle">Rezervare</h2>
+<div class="booking">
+<label id="nameLabel">Nume</label>
+<input type="text" id="name">
+
+<label id="phoneLabel">Număr de telefon</label>
+<input type="text" id="phone" placeholder="+373...">
+
+<label id="zoneLabel">Alege zona</label>
+<select id="zone" onchange="updatePrice()">
+<option value="pc">PC Gaming</option>
+<option value="ps5">PlayStation 5</option>
+<option value="vip">PlayStation 5 VIP</option>
+</select>
+
+<label id="pcLabel">Număr PC (doar pentru PC)</label>
+<select id="pc">
+<script>for(let i=1;i<=25;i++){document.write(`<option>PC ${i}</option>`);}</script>
+</select>
+
+<label id="hoursLabel">Selectează pachet</label>
+<select id="hours" onchange="updatePrice()">
+<option value="pc1">1 oră – 25 lei</option>
+<option value="pc3">3+1 ore – 75 lei</option>
+<option value="pc6">6+2 ore – 140 lei</option>
+<option value="pcNight">Noapte (23:00-07:00) – 110 lei</option>
+<option value="ps5_1">1 oră PS5 – 50 lei</option>
+<option value="ps5_3">3+1 ore PS5 – 150 lei</option>
+<option value="vip_1">1 oră VIP PS5 – 60 lei</option>
+<option value="vip_3">3+1 ore VIP PS5 – 180 lei</option>
+</select>
+
+<div class="price" id="priceDisplay">💰 Preț total: 25 lei</div>
+
+<button onclick="reserve()" id="reserveBtn">Rezervă</button>
+<a href="https://t.me/cyberarenamd" target="_blank">
+<button id="contactBtn">Contactează adminul pe Telegram</button>
+</a>
+</div>
+</section>
+
+<!-- Модальное окно -->
+<div class="modal-bg" id="modalBg">
+  <div class="modal">
+    <h3>Rezervare trimisă!</h3>
+    <p id="modalText"></p>
+    <button class="close-modal" onclick="closeModal()">Închide</button>
+  </div>
+</div>
+
+<footer id="footer">© Cyber Arena • Gaming Club • Chișinău</footer>
+
+<script>
+const texts={
+ro:{title:"CYBER ARENA",subtitle:"Gaming Club • Chișinău",infoTitle:"Informații",bookingTitle:"Rezervare",
+nameLabel:"Nume",phoneLabel:"Număr de telefon",zoneLabel:"Alege zona",pcLabel:"Număr PC (doar pentru PC)",hoursLabel:"Selectează pachet",
+priceDisplay:"💰 Preț total: 25 lei",reserveBtn:"Rezervă",contactBtn:"Contactează adminul pe Telegram",footer:"© Cyber Arena • Gaming Club • Chișinău"},
+ru:{title:"КИБЕР АРЕНА",subtitle:"Игровой клуб • Кишинёв",infoTitle:"Информация",bookingTitle:"Бронирование",
+nameLabel:"Имя",phoneLabel:"Номер телефона",zoneLabel:"Выберите зону",pcLabel:"Номер ПК (только для ПК)",hoursLabel:"Выберите пакет",
+priceDisplay:"💰 Итоговая цена: 25 лей",reserveBtn:"Забронировать",contactBtn:"Связаться с админом в Telegram",footer:"© Cyber Arena • Игровой клуб • Кишинёв"}
+};
+
+const priceMap={pc1:25,pc3:75,pc6:140,pcNight:110,ps5_1:50,ps5_3:150,vip_1:60,vip_3:180};
+
+function toggleCard(card,type){
+  const content=card.querySelector('.card-content');
+  if(content) content.style.display=content.style.display==='block'?'none':'block';
+}
+
+function updatePrice(){
+  const sel=document.getElementById("hours").value;
+  const price=priceMap[sel];
+  document.getElementById("priceDisplay").innerText=price?"💰 Preț total: "+price+" lei":"💰 Preț la cerere";
+}
+
+// Telegram
+const telegramToken="8557964885:AAElC9iX0YK79q79HECQ97y_sHtmoRxYSPg";
+const telegramChatId="8351166004";
+
+function sendToTelegram(message){
+  const url=`https://api.telegram.org/bot${telegramToken}/sendMessage?chat_id=${telegramChatId}&text=${encodeURIComponent(message)}`;
+  fetch(url).then(r=>console.log("Message sent")).catch(e=>console.error(e));
+}
+
+// Модальное окно
+function showModal(text){
+  document.getElementById("modalText").innerText=text;
+  document.getElementById("modalBg").style.display="flex";
+}
+function closeModal(){document.getElementById("modalBg").style.display="none";}
+
+// Функция бронирования
+function reserve(){
+  const name=document.getElementById("name").value;
+  const phone=document.getElementById("phone").value;
+  if(!name || !phone){alert("Te rugăm să completezi toate câmpurile!"); return;}
+  const zone=document.getElementById("zone").value;
+  const hours=document.getElementById("hours").value;
+  const pc=document.getElementById("pc").value;
+  const total=priceMap[hours]?priceMap[hours]+" lei":"Preț la cerere";
+
+  const message=`📌 Rezervare Cyber Arena:\nNume: ${name}\nTelefon: ${phone}\nZona: ${zone==='pc'?pc:zone}\nPachet: ${hours}\nPreț: ${total}`;
+  sendToTelegram(message);
+  showModal(`✅ Rezervarea ta a fost trimisă!\nTe rugăm să confirmi cu adminul pe Telegram.`);
+}
+
+document.getElementById("language").addEventListener("change",function(){
+  const lang=this.value;
+  for(const id in texts[lang]){
+    const el=document.getElementById(id);
+    if(el) el.innerText=texts[lang][id];
+  }
+});
+
+updatePrice();
+</script>
+</body>
+</html>
